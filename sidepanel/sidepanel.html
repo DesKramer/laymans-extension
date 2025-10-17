@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Laymans Side Panel</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">Laymans</div>
+      <div class="actions">
+        <button id="analyzeBtn" title="Analyze this PDF">Analyze PDF</button>
+        <button id="explainJargonBtn" title="Explain jargon">Explain Jargon</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <label for="questionInput">Ask about this paper:</label>
+      <textarea id="questionInput" placeholder="e.g., Explain the method section in simple terms"></textarea>
+      <button id="askBtn">Ask</button>
+    </div>
+
+    <div id="output" class="output"></div>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

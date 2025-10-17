@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Laymans Options</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial; margin: 20px; }
+      label { display: block; margin-bottom: 8px; }
+      input[type="text"] { width: 480px; padding: 8px; }
+      button { margin-top: 12px; padding: 8px 12px; }
+      .status { margin-top: 12px; color: #2563eb; }
+    </style>
+  </head>
+  <body>
+    <h1>Laymans Settings</h1>
+    <p>Provide your OpenAI API key to enable explanations.</p>
+    <label for="apiKey">OpenAI API Key</label>
+    <input id="apiKey" type="text" placeholder="sk-..." />
+    <button id="saveBtn">Save</button>
+    <div class="status" id="status"></div>
+
+    <script>
+      const apiKeyInput = document.getElementById("apiKey");
+      const statusEl = document.getElementById("status");
+
+      async function load() {
+        const { openai_api_key } = await chrome.storage.sync.get(["openai_api_key"]);
+        if (openai_api_key) {
+          apiKeyInput.value = openai_api_key;
+        }
+      }
+
+      async function save() {
+        const val = apiKeyInput.value.trim();
+        await chrome.storage.sync.set({ openai_api_key: val });
+        statusEl.textContent = "Saved.";
+        setTimeout(() => statusEl.textContent = "", 2000);
+      }
+
+      document.getElementById("saveBtn").addEventListener("click", save);
+      load();
+    </script>
+  </body>
+</html>

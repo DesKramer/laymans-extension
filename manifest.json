@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Laymans: Explain Research Papers",
+  "version": "0.1.0",
+  "description": "Assists users in reading and understanding scholarly PDFs by explaining jargon and enabling Q&A with OpenAI.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Laymans",
+    "default_popup": "popup.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/*.pdf*",
+        "*://*/view*",
+        "*://*/pdf*"
+      ],
+      "js": ["contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "libs/pdf.js",
+        "libs/pdf.worker.js",
+        "sidepanel/sidepanel.css"
+      ],
+      "matches": ["*://*/*"]
+    }
+  ]
+}

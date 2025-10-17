@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Laymans</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial; margin: 10px; }
+      button { padding: 8px 12px; }
+    </style>
+  </head>
+  <body>
+    <button id="openPanelBtn">Open Side Panel</button>
+    <script>
+      document.getElementById("openPanelBtn").addEventListener("click", async () => {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        await chrome.sidePanel.setOptions({ tabId: tab.id, path: "sidepanel/sidepanel.html", enabled: true });
+        await chrome.sidePanel.open({ tabId: tab.id });
+        window.close();
+      });
+    </script>
+  </body>
+</html>
