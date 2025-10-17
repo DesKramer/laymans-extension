@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Laymans — Options</title>
+    <link rel="stylesheet" href="options.css" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; connect-src *; script-src 'self';" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Laymans — Options</h1>
+      <p class="muted">Your OpenAI key is stored locally using chrome.storage and is never shared.</p>
+
+      <label for="apiKey">OpenAI API key</label>
+      <input id="apiKey" type="password" placeholder="sk-..." />
+      <div class="row">
+        <button id="saveBtn" class="btn primary">Save</button>
+        <button id="clearBtn" class="btn">Clear</button>
+      </div>
+
+      <h2>Defaults</h2>
+      <div class="row">
+        <label for="defaultModel">Model</label>
+        <select id="defaultModel">
+          <option value="gpt-4o-mini" selected>gpt-4o-mini</option>
+          <option value="gpt-4o">gpt-4o</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="useResponses">Use Responses API with file upload</label>
+        <input id="useResponses" type="checkbox" checked />
+      </div>
+
+      <div id="status" class="muted"></div>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

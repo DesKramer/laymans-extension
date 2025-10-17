@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Laymans — Research Paper Explainer",
+  "version": "0.1.0",
+  "description": "Understand PDFs. Extracts content, explains jargon in plain English, searches the web for background, and answers your questions using OpenAI.",
+  "action": {
+    "default_title": "Laymans",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {},
+  "web_accessible_resources": [
+    {
+      "resources": [],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
